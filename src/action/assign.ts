@@ -6,7 +6,7 @@ import * as Element from "../runtime/element";
 import * as Index from "../core/indexes";
 import * as Keyword from "../core/keywords";
 
-export class Assignment implements Action {
+export class Assign implements Action {
   constructor(
     public readonly lhs: Reference,
     public readonly rhs: Expression,
@@ -21,5 +21,5 @@ export class Assignment implements Action {
 actionTable.set(Keyword.Action.Assign, (stmt, exprParser) => {
   const lhs = exprParser.readRef(stmt[Index.Assign.Lhs] as Element.Reference);
   const rhs = exprParser.readExpr(stmt[Index.Assign.Rhs] as Element.Any);
-  return new Assignment(lhs, rhs);
+  return new Assign(lhs, rhs);
 });

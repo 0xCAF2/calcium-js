@@ -99,6 +99,8 @@ while (i < 10) {
 }
 ```
 
+**Note:** Except for the first element, which indicates the block level, all other elements are represented as _strings_.
+
 ## Migration to v0.10
 
 In v0.10, the `Command` type has been renamed to `Action`. If you are using `Command` in your code, you should replace it with `Action`.

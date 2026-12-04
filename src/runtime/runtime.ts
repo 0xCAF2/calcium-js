@@ -1,6 +1,6 @@
-import * as Cmd from "../action";
+import * as Act from "../action";
 import * as Err from "../error";
-import { CallingCmd } from "./callingCmd";
+import { CallingAction } from "./callingAction";
 import { Environment } from "./environment";
 import * as Idx from "../core/indexes";
 import * as Kw from "../core/keywords";
@@ -48,6 +48,13 @@ export class Runtime {
       codeObj = code;
     }
     this.env = new Environment(parser, options, codeObj);
+  }
+
+  /**
+   * defines custom actions that can be executed within this runtime.
+   */
+  defineAction(name: string, parse: (stmt: Statement, exprParser: ExpressionParser) => Act.Action) {
+    this.env.parser.table.set(name, parse);
   }
 
   /**
@@ -120,24 +127,24 @@ export class Runtime {
     }
 
     let line = this.currentLine;
-    let cmd = this.env.parser.readStmt(line);
+    let act = this.env.parser.readStmt(line);
 
     const callerAddr = this.env.address.clone();
     if (this.env.calls.length > 0 && callerAddr.isLocatedAt(this.env.calls.at(-1)!.addr)) {
-      cmd = this.env.calls.pop()!.act;
+      act = this.env.calls.pop()!.act;
     }
 
     try {
-      cmd.execute(this.env);
+      act.execute(this.env);
     } catch (e) {
       if (e instanceof Err.FunctionCalled) {
-        this.env.calls.push(new CallingCmd(callerAddr, cmd));
+        this.env.calls.push(new CallingAction(callerAddr, act));
       } else {
         throw e;
       }
     }
 
-    if (cmd instanceof Cmd.End) {
+    if (act instanceof Act.End) {
       return Status.Terminated;
     }
 
@@ -145,8 +152,8 @@ export class Runtime {
     let nextLine = this.currentLine;
     let kw = nextLine[Idx.Statement.Keyword];
     while (kw === Kw.Action.IfContainer || kw === Kw.Action.Comment) {
-      cmd = this.env.parser.readStmt(nextLine);
-      cmd.execute(this.env);
+      act = this.env.parser.readStmt(nextLine);
+      act.execute(this.env);
       this.env.skipToNextLine();
       nextLine = this.currentLine;
       kw = nextLine[Idx.Statement.Keyword];

@@ -22,11 +22,11 @@ export class StatementParser {
 
   readStmt(stmt: Statement): Act.Action {
     const kw = stmt[Idx.Statement.Keyword];
-    const cmd = this.table.get(kw)?.(stmt, this.exprParser);
-    if (cmd === undefined) {
+    const act = this.table.get(kw)?.(stmt, this.exprParser);
+    if (act === undefined) {
       throw new ActionNotDefined(kw);
     }
-    return cmd;
+    return act;
   }
 }
 
@@ -53,7 +53,7 @@ export class ExpressionParser {
       return elem;
     }
     const kw = elem[Idx.Expression.Keyword] as string;
-    if (kw === Kw.Expression.Num) {
+    if (kw === Kw.Expression.NumberLiteral) {
       const value = elem[Idx.Num.Value] as string;
       const cleaned = value.replace(/_/g, "");
       if (cleaned.includes(".") || /[eE]/.test(cleaned)) {
@@ -89,7 +89,7 @@ export class ExpressionParser {
       const ref = this.readRef(elem[Idx.Call.FuncRef] as Elem.Reference);
       const args = this.readArgs(elem[Idx.Call.Args] as Elem.Any[]);
       return new Expr.Call(ref, args);
-    } else if (kw === Kw.Expression.New) {
+    } else if (kw === Kw.Expression.NewKeyword) {
       const klass = this.readRef(elem[Idx.New.Class] as Elem.Reference);
       const args = this.readArgs(elem[Idx.New.Args] as Elem.Any[]);
       return new Expr.New(klass, args);

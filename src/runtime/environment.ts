@@ -1,6 +1,6 @@
 import { Address } from "./address";
 import { Block, Result } from "./block";
-import { CallingCmd } from "./callingCmd";
+import { CallingAction } from "./callingAction";
 import * as Err from "../error";
 import * as Idx from "../core/indexes";
 import { Namespace } from "./namespace";
@@ -15,7 +15,7 @@ export type OutputFunction = (desc: string) => void;
 export class Environment {
   address = new Address(1, 0, "main");
   blocks: Block[] = [];
-  calls: CallingCmd[] = [];
+  calls: CallingAction[] = [];
   code = new Map<string, Statement[]>();
   context: Namespace;
 

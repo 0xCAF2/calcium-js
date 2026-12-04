@@ -18,7 +18,7 @@ export function parseExpr(n: ts.Node): calcium.Element.Any {
     const obj = parseExpr(n.expression) as calcium.Element.Reference;
     return [calcium.Keyword.Reference.Property, obj, propertyName];
   } else if (ts.isNumericLiteral(n)) {
-    return [calcium.Keyword.Expression.Num, n.text];
+    return [calcium.Keyword.Expression.NumberLiteral, n.text];
   } else if (ts.isStringLiteral(n)) {
     // eg. 'Hello, World.'
     return n.text;
@@ -114,9 +114,9 @@ export function parseExpr(n: ts.Node): calcium.Element.Any {
     const klass = parseExpr(n.expression) as calcium.Element.Reference;
     if (n.arguments !== undefined) {
       const args = n.arguments.map((a) => parseExpr(a));
-      return [calcium.Keyword.Expression.New, klass, args];
+      return [calcium.Keyword.Expression.NewKeyword, klass, args];
     } else {
-      return [calcium.Keyword.Expression.New, klass, []];
+      return [calcium.Keyword.Expression.NewKeyword, klass, []];
     }
   } else if (ts.isElementAccessExpression(n)) {
     // eg. obj[prop], which is referred as a subscript in Calcium

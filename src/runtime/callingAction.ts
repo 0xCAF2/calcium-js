@@ -1,11 +1,11 @@
 import type { Action } from "../action";
 import { Address } from "./address";
 
-export class CallingCmd {
+export class CallingAction {
   addr: Address;
   act: Action;
-  constructor(addr: Address, cmd: Action) {
+  constructor(addr: Address, act: Action) {
     this.addr = addr.clone();
-    this.act = cmd;
+    this.act = act;
   }
 }

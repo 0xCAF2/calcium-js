@@ -60,8 +60,7 @@ export enum UnaryOperator {
 export enum Expression {
   ArrayLiteral = "array",
   Call = "call",
-  New = "new",
-  Num = "num",
+  NewKeyword = "new",
+  NumberLiteral = "num",
   ObjectLiteral = "object",
-  This = "this",
 }

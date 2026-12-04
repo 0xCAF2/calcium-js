@@ -70,8 +70,8 @@ export class UserDefinedFunction implements Action {
             }
           }
           const line = env.currentModule[env.address.line];
-          const cmd = env.parser.readStmt(line);
-          cmd.execute(env);
+          const act = env.parser.readStmt(line);
+          act.execute(env);
         }
         env.skipToNextLine();
         const returnValue = env.returnedValue;
