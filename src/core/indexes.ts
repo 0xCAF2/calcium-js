@@ -8,9 +8,9 @@ export enum Statement {
   Keyword = 2,
 }
 
-// commands
+// actions
 
-export enum Assignment {
+export enum Assign {
   Lhs = 3,
   Rhs = 4,
 }

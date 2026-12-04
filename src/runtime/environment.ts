@@ -1,42 +1,38 @@
-import { Address } from "./address"
-import { Block, Result } from "./block"
-import { CallingCmd } from "./callingCmd"
-import * as Err from "../error"
-import * as Idx from "../core/indexes"
-import { Namespace } from "./namespace"
-import type { Statement } from "./statement"
-import * as Expr from "../expression"
-import type { AnyType } from "./types"
-import type { StatementParser } from "./parser"
-import type { RuntimeOptions } from "./runtime"
+import { Address } from "./address";
+import { Block, Result } from "./block";
+import { CallingCmd } from "./callingCmd";
+import * as Err from "../error";
+import * as Idx from "../core/indexes";
+import { Namespace } from "./namespace";
+import type { Statement } from "./statement";
+import * as Expr from "../expression";
+import type { AnyType } from "./types";
+import type { StatementParser } from "./parser";
+import type { RuntimeOptions } from "./runtime";
 
-export type OutputFunction = (desc: string) => void
+export type OutputFunction = (desc: string) => void;
 
 export class Environment {
-  address = new Address(1, 0, "main")
-  blocks: Block[] = []
-  calls: CallingCmd[] = []
-  code = new Map<string, Statement[]>()
-  context: Namespace
+  address = new Address(1, 0, "main");
+  blocks: Block[] = [];
+  calls: CallingCmd[] = [];
+  code = new Map<string, Statement[]>();
+  context: Namespace;
 
   /**
-   * consumes a statement and returns a command.
+   * consumes a statement and returns an action.
    */
-  parser: StatementParser
+  parser: StatementParser;
 
-  returnedValue: AnyType
-  stack: Namespace[] = []
-  thisObj: AnyType
+  returnedValue: AnyType;
+  stack: Namespace[] = [];
+  thisObj: AnyType;
 
-  constructor(
-    parser: StatementParser,
-    options: RuntimeOptions,
-    code: Statement[] = [],
-  ) {
-    this.code.set("main", code)
+  constructor(parser: StatementParser, options: RuntimeOptions, code: Statement[] = []) {
+    this.code.set("main", code);
     // initialize the global context with options
-    this.context = new Namespace(undefined, options)
-    this.parser = parser
+    this.context = new Namespace(undefined, options);
+    this.parser = parser;
   }
 
   evaluate(value: Expr.Expression): AnyType {
@@ -49,43 +45,43 @@ export class Environment {
       value instanceof Expr.BinaryOperator ||
       value instanceof Expr.UnaryOperator
     ) {
-      return value.evaluate(this)
+      return value.evaluate(this);
     } else {
-      return value
+      return value;
     }
   }
 
   skipToNextLine() {
-    let nextIndex: number
+    let nextIndex: number;
     outer: while (true) {
-      nextIndex = this.address.line + 1
+      nextIndex = this.address.line + 1;
       inner: while (true) {
-        const nextStmt = this.code.get(this.address.module)![nextIndex]
-        const nextIndent = nextStmt[Idx.Statement.Indent]
-        const delta = this.address.indent - nextIndent
+        const nextStmt = this.code.get(this.address.module)![nextIndex];
+        const nextIndent = nextStmt[Idx.Statement.Indent];
+        const delta = this.address.indent - nextIndent;
         if (delta > 0) {
           // some blocks must be popped.
           for (let i = 0; i < delta; ++i) {
-            const result = this.blocks.at(-1)!.didExit(this)
+            const result = this.blocks.at(-1)!.didExit(this);
             if (result === Result.Invalid) {
-              throw new Err.InconsistentBlock()
+              throw new Err.InconsistentBlock();
             } else if (result === Result.Jumpped) {
-              continue outer
+              continue outer;
             }
           }
-          break outer
+          break outer;
         } else if (delta === 0) {
-          break outer
+          break outer;
         } else {
-          nextIndex += 1
-          continue inner
+          nextIndex += 1;
+          continue inner;
         }
       }
     }
-    this.address.line = nextIndex
+    this.address.line = nextIndex;
   }
 
   get currentModule(): Statement[] {
-    return this.code.get(this.address.module)!
+    return this.code.get(this.address.module)!;
   }
 }

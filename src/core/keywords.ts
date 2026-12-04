@@ -23,8 +23,8 @@ export enum BinaryOperator {
   RightShift = ">>",
 }
 
-export enum Command {
-  Assignment = "=",
+export enum Action {
+  Assign = "=",
   Break = "break",
   Comment = "//",
   Continue = "continue",

@@ -1,3 +1,3 @@
-import type { CommandTable } from "../runtime/parser"
+import type { ActionTable } from "../runtime/parser";
 
-export const commandTable: CommandTable = new Map()
+export const actionTable: ActionTable = new Map();

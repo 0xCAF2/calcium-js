@@ -1,8 +1,8 @@
 export class CannotAccessElement extends Error {}
 
-export class CommandNotDefined extends Error {
+export class ActionNotDefined extends Error {
   constructor(public readonly keyword: string) {
-    super(`${keyword} not defined.`)
+    super(`${keyword} not defined.`);
   }
 }
 
@@ -21,7 +21,7 @@ export class InvalidEnd extends Error {}
 
 export class NameNotFound extends Error {
   constructor(public readonly name: string) {
-    super(`${name} not found.`)
+    super(`${name} not found.`);
   }
 }
 
@@ -29,7 +29,7 @@ export class NotCallable extends Error {}
 
 export class PropertyDoesNotExist extends Error {
   constructor(public readonly name: string) {
-    super(`${name} does not exist.`)
+    super(`${name} does not exist.`);
   }
 }
 

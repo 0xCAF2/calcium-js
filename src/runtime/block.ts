@@ -1,12 +1,11 @@
-import { Environment } from "../runtime/environment"
-import { Address } from "./address"
+import { Environment } from "../runtime/environment";
+import { Address } from "./address";
 
 /**
  * the kind of a `Block`
  */
 export enum Kind {
   Call = "Call",
-  ClassDef = "ClassDef",
   For = "For",
   IfOrElseIfOrElse = "IfOrElseIfOrElse",
   IfContainer = "IfContainer",
@@ -45,19 +44,19 @@ export class Block {
     private readonly enter: (env: Environment) => boolean,
     private readonly exit: (env: Environment) => Result,
   ) {
-    this.address = address.clone()
+    this.address = address.clone();
   }
 
   willEnter(env: Environment) {
-    env.address = this.address.clone()
+    env.address = this.address.clone();
     if (this.enter(env)) {
-      env.address.shift(1)
-      env.blocks.push(this)
+      env.address.shift(1);
+      env.blocks.push(this);
     }
   }
 
   didExit(env: Environment): Result {
-    env.blocks.pop()
-    return this.exit(env) // each command can have their own result
+    env.blocks.pop();
+    return this.exit(env); // each action can have their own result
   }
 }
