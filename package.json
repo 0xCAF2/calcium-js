@@ -1,54 +1,57 @@
 {
   "name": "calcium-js",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "A Calcium language interpreter on JavaScript.",
-  "type": "module",
-  "license": "Apache-2.0",
+  "keywords": [
+    "calcium",
+    "interpreter",
+    "language"
+  ],
   "homepage": "https://github.com/0xCAF2/calcium-js#readme",
+  "license": "MIT",
+  "author": "Roki Turner <roki@0xcaf2.dev>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/0xCAF2/calcium-js.git"
   },
-  "author": "Roki Turner <roki@0xcaf2.dev>",
   "files": [
     "dist",
     "dist/tool"
   ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.mts"
     },
     "./tool": {
-      "import": "./dist/tool/index.js",
-      "types": "./dist/tool/index.d.ts"
+      "import": "./dist/tool/index.mjs",
+      "types": "./dist/tool/index.d.mts"
     }
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "publishConfig": {
     "access": "public"
   },
-  "keywords": [
-    "calcium",
-    "language",
-    "interpreter"
-  ],
   "scripts": {
-    "build": "tsdown",
-    "dev": "tsdown --watch",
-    "test": "vitest",
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
     "typecheck": "tsc --noEmit",
-    "release": "bumpp && npm publish"
+    "release": "bumpp && npm publish",
+    "prepare": "vp config"
   },
   "devDependencies": {
     "@types/node": "^25.0.0",
     "bumpp": "^11.0.0",
-    "tsdown": "^0.21.0",
-    "vitest": "^4.0.6"
+    "vite-plus": "1.9.0"
   },
   "peerDependencies": {
-    "typescript": "^5"
+    "typescript": "^7"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
   }
 }

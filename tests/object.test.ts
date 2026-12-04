@@ -1,6 +1,6 @@
-import { test } from "vitest"
-import { runTest } from "./testCases/runner"
+import { test } from "vite-plus/test";
+import { runTest } from "./testCases/runner";
 
 test("Create and modify an object", () => {
-  runTest("object.js")
-})
+  runTest("object.js");
+});
