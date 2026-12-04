@@ -55,7 +55,7 @@ runtime.run(); // This will output "Hello, World." to the console.
 The `convert` function can convert the **subset** of JavaScript code into Calcium code.
 
 ```js
-import { convert } from "calcium-js";
+import { convert } from "calcium-js/tool";
 
 const code = convert(`
   console.log("Hello, World.")
