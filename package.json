@@ -7,7 +7,7 @@
     "interpreter",
     "language"
   ],
-  "homepage": "https://github.com/0xCAF2/calcium-js#readme",
+  "homepage": "https://0xcaf2.dev/docs/calcium/",
   "license": "MIT",
   "author": "Roki Turner <roki@0xcaf2.dev>",
   "repository": {
@@ -40,7 +40,7 @@
     "dev": "vp pack --watch",
     "test": "vp test",
     "typecheck": "tsc --noEmit",
-    "release": "vp pack && bumpp && npm publish",
+    "release": "vp pack && bumpp && bun publish",
     "prepare": "vp config"
   },
   "devDependencies": {

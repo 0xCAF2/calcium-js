@@ -1,6 +1,6 @@
 # calcium-js
 
-[Calcium is a programming language](https://calcium.0xcaf2.dev/) designed
+[Calcium is a programming language](https://0xcaf2.dev/docs/calcium/) designed
 to easily generate its code programmatically.
 This repository is a JavaScript implementation of the Calcium interpreter.
 
@@ -44,8 +44,8 @@ const code = [
 ];
 
 const runtime = new Runtime(code, {
-  // canAccessWindow: true // In a browser environment to use console.log
-  enableGlobal: true, // In a Node.js environment to use console.log
+  canAccessWindow: false, // Change to true in the browser environment to use console.log
+  enableGlobal: true, // Set to true in Node.js environments
 });
 runtime.run(); // This will output "Hello, World." to the console.
 ```
