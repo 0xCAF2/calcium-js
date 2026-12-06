@@ -25,7 +25,7 @@ statements in programming languages.
 ]
 ```
 
-The code above is equivalent to the following JavaScript code:
+The **third** element in each action array represents the type of action, such as `"="` for assignment, `"expr"` for expression statements, and `"end"` for the end of a program. The code above is equivalent to the following JavaScript code:
 
 ```js
 let message = "Hello, World.";
@@ -99,7 +99,7 @@ while (i < 10) {
 }
 ```
 
-**Note:** Except for the first element, which indicates the block level, all other elements are represented as _strings_.
+**Note:** Except for the first element, which indicates the block level, all other elements are represented as _strings_. `null`, `true`, and `false` are represented as JSON literals (i.e., without quotes).
 
 ## Migration to v0.10
 
