@@ -1,4 +1,5 @@
 import * as Act from "../action";
+import { actionTable } from "../core/table";
 import * as Elem from "../runtime/element";
 import * as Expr from "../expression";
 import * as Kw from "../core/keywords";
@@ -15,7 +16,13 @@ export class StatementParser {
   table: ActionTable;
   exprParser: ExpressionParser;
 
-  constructor(table: ActionTable, exprParser: ExpressionParser) {
+  constructor({
+    table = actionTable,
+    exprParser = new ExpressionParser(),
+  }: {
+    table?: ActionTable;
+    exprParser?: ExpressionParser;
+  } = {}) {
     this.table = table;
     this.exprParser = exprParser;
   }

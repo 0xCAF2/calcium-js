@@ -10,6 +10,8 @@ export enum Kind {
   IfOrElseIfOrElse = "IfOrElseIfOrElse",
   IfContainer = "IfContainer",
   While = "While",
+
+  Custom = "Custom",
 }
 
 export enum Result {
