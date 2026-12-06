@@ -4,6 +4,8 @@ export { Runtime } from "./runtime/runtime";
 export { Status } from "./runtime/status";
 export type { Statement } from "./runtime/statement";
 export type { Environment } from "./runtime/environment";
+export { Address } from "./runtime/address";
+export { Block, Kind, Result } from "./runtime/block";
 export type { Expression, Reference } from "./expression";
 export * as Index from "./core/indexes";
 export * as Keyword from "./core/keywords";

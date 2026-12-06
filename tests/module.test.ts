@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 import { convertJsToCalcium } from "./testCases/fileReader";
-import { code } from "./testCases/moduleMain";
+import { code } from "./testCases/mainModule";
 import { Runtime, Status } from "../src";
 
 test("load module and run main", () => {

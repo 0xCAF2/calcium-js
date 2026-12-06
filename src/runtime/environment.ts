@@ -1,7 +1,6 @@
 import { Address } from "./address";
 import { Block, Result } from "./block";
 import { CallingAction } from "./callingAction";
-import * as Err from "../error";
 import * as Idx from "../core/indexes";
 import { Namespace } from "./namespace";
 import type { Statement } from "./statement";
@@ -18,6 +17,7 @@ export class Environment {
   calls: CallingAction[] = [];
   code = new Map<string, Statement[]>();
   context: Namespace;
+  customData = new Map<string, any>();
 
   /**
    * consumes a statement and returns an action.
@@ -56,16 +56,14 @@ export class Environment {
     outer: while (true) {
       nextIndex = this.address.line + 1;
       inner: while (true) {
-        const nextStmt = this.code.get(this.address.module)![nextIndex];
+        const nextStmt = this.currentModule[nextIndex];
         const nextIndent = nextStmt[Idx.Statement.Indent];
         const delta = this.address.indent - nextIndent;
         if (delta > 0) {
           // some blocks must be popped.
           for (let i = 0; i < delta; ++i) {
             const result = this.blocks.at(-1)!.didExit(this);
-            if (result === Result.Invalid) {
-              throw new Err.InconsistentBlock();
-            } else if (result === Result.Jumpped) {
+            if (result === Result.Jumpped) {
               continue outer;
             }
           }
