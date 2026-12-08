@@ -1,6 +1,6 @@
 {
   "name": "calcium-js",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "A Calcium language interpreter on JavaScript.",
   "keywords": [
     "calcium",
@@ -53,12 +53,5 @@
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
-  },
-  "devEngines": {
-    "packageManager": {
-      "name": "bun",
-      "version": "1.4.5",
-      "onFail": "download"
-    }
   }
 }
