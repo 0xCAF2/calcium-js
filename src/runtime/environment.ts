@@ -55,6 +55,9 @@ export class Environment {
     let nextIndex: number;
     outer: while (true) {
       nextIndex = this.address.line + 1;
+      if (nextIndex >= this.currentModule.length) {
+        return;
+      }
       inner: while (true) {
         const nextStmt = this.currentModule[nextIndex];
         const nextIndent = nextStmt[Idx.Statement.Indent];
