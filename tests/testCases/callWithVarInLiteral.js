@@ -7,5 +7,8 @@ function calc(arr) {
   return arr.map(addX);
 }
 
-const result = calc([1, 2, x]) == [8, 9, 14];
+const arr = calc([1, 2, x]);
+const arr2 = [8, 9, 14];
+
+const result = arr.toString() === arr2.toString();
 console.log(result);
