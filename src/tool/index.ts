@@ -98,8 +98,10 @@ export function parseExpr(n: ts.Node): calcium.Element.Any {
       const ref = parseExpr(expr.expression) as calcium.Element.Reference;
       const args = expr.arguments.map((n) => parseExpr(n));
       return [calcium.Keyword.Expression.Call, ref, args];
+    } else if (ts.isPostfixUnaryExpression(expr) || ts.isPrefixUnaryExpression(expr)) {
+      return parseExpr(expr);
     } else {
-      throw new Error("expression not supported");
+      throw new Error("expression not supported: " + expr.getText());
     }
   } else if (ts.isParenthesizedExpression(n)) {
     // Calcium does not have parens.
