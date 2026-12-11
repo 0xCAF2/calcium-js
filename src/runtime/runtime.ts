@@ -39,7 +39,7 @@ export class Runtime {
   constructor(
     code: string | Statement[],
     options: RuntimeOptions = { canAccessWindow: false, enableGlobal: false },
-    parser = new StatementParser(actionTable, new ExpressionParser()),
+    parser = new StatementParser({ table: actionTable, exprParser: new ExpressionParser() }),
   ) {
     let codeObj: Statement[];
     if (typeof code === "string") {
