@@ -1,4 +1,4 @@
-import type { Action } from ".";
+import type { Action } from "./action";
 import { FunctionCalled, InvalidEnd } from "../error";
 import { Block, Kind, Result } from "../runtime/block";
 import { Environment } from "../runtime/environment";

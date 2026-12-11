@@ -127,7 +127,7 @@ export function parseExpr(n: ts.Node): calcium.Element.Any {
     return [calcium.Keyword.Reference.Subscript, obj, index];
   }
   console.error(n);
-  throw new Error("not implemented");
+  throw new Error("not implemented: " + n.getText());
 }
 
 /**

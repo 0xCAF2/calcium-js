@@ -1,5 +1,5 @@
 import { Environment } from "../runtime/environment";
-import type { Action } from ".";
+import type { Action } from "./action";
 import { Block, Kind, Result } from "../runtime/block";
 
 /**

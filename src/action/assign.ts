@@ -1,4 +1,4 @@
-import type { Action } from ".";
+import type { Action } from "./action";
 import { actionTable } from "../core/table";
 import type { Expression, Reference } from "../expression";
 import { Environment } from "../runtime/environment";

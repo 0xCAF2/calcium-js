@@ -1,4 +1,4 @@
-import type { Action } from ".";
+import type { Action } from "./action";
 import { actionTable } from "../core/table";
 import { InvalidContinue } from "../error";
 import { Kind } from "../runtime/block";

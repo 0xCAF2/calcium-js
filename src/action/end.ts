@@ -1,4 +1,4 @@
-import type { Action } from ".";
+import type { Action } from "./action";
 import { Environment } from "../runtime/environment";
 import { actionTable } from "../core/table";
 import * as Keyword from "../core/keywords";

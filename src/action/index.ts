@@ -1,9 +1,4 @@
-import { Environment } from "../runtime/environment";
-
-export interface Action {
-  execute(env: Environment): void;
-}
-
+export type { Action } from "./action";
 export { Assign } from "./assign";
 export { Break } from "./break";
 export { Comment } from "./comment";
