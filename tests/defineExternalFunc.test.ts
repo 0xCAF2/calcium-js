@@ -1,13 +1,11 @@
 import { expect, test } from "vite-plus/test";
-import { Runtime, Status } from "../src";
-import { convertJsToCalcium } from "./testCases/fileReader";
+import { Status } from "../src";
+import { runTest } from "./testCases/runner";
 
 test("define external function and run", () => {
-  const code = convertJsToCalcium("defineExternalFunc.js");
-  const runtime = new Runtime(code as any, {
-    canAccessWindow: false,
-    enableGlobal: true,
+  runTest("defineExternalFunc.js", (r) => {
+    r.defineExternalFunction("increment", (x: number) => x + 1);
+    expect(r.run()).toBe(Status.Terminated);
+    expect(r.env.context.get("result")).toBe(43);
   });
-  runtime.defineExternalFunction("increment", (x: number) => x + 1);
-  expect(runtime.run()).toBe(Status.Terminated);
 });

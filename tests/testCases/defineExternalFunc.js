@@ -1,5 +1,6 @@
-let x = 42
+let x = 42;
 
-x = increment(x)
+x = increment(x);
 
-console.log(x)
+const result = x;
+console.log(result);

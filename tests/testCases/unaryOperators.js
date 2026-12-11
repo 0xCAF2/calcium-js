@@ -1,2 +1,4 @@
-let n = 73
-console.log(-n, ++n, n++, typeof n, n)
+let n = 73;
+
+const result = [-n, ++n, n++, typeof n, n];
+console.log(result);

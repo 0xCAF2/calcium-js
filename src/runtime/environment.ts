@@ -46,7 +46,10 @@ export class Environment {
       value instanceof Expr.UnaryOperator
     ) {
       return value.evaluate(this);
+    } else if (Array.isArray(value)) {
+      return value.map((v) => (value === v ? v : this.evaluate(v)));
     } else {
+      // Object or primitive value, return as is
       return value;
     }
   }
