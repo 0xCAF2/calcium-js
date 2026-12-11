@@ -3,7 +3,10 @@ import { Runtime, Status } from "../src";
 
 test("call after end", () => {
   const code = `[
+    [1, [], "function", "g", []],
+    [2, [], "//"],
     [1, [], "function", "f", []],
+    [2, [], "expr", ["call", ["var", "g"], []]],
     [2, [], "//"],
     [1, [], "end"]
   ]`;
