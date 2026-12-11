@@ -52,7 +52,8 @@ export class UserDefinedFunction implements Action {
       );
       block.willEnter(env);
 
-      if (isCalledByUser) {
+      if (isCalledByUser && !env.reachedEnd) {
+        // Used as "goto" statement to jump to the Runtime.step() method
         throw new FunctionCalled();
       } else {
         while (!hasExited) {

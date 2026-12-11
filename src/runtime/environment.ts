@@ -24,6 +24,7 @@ export class Environment {
    */
   parser: StatementParser;
 
+  reachedEnd = false;
   returnedValue: AnyType;
   stack: Namespace[] = [];
   thisObj: AnyType;

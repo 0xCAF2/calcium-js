@@ -11,7 +11,9 @@ export class End implements Action {
    * do nothing
    * @param env
    */
-  execute(env: Environment) {}
+  execute(env: Environment) {
+    env.reachedEnd = true;
+  }
 }
 
 actionTable.set(Keyword.Action.End, () => {
