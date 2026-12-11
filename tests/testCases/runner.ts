@@ -1,12 +1,12 @@
-import { expect } from "vite-plus/test";
-import { Runtime, Status } from "../../src";
+import { Runtime } from "../../src";
 import { convertJsToCalcium } from "./fileReader";
 
-export function runTest(fileName: string): void {
+export function runTest(fileName: string, runner: (r: Runtime) => void): void {
   const code = convertJsToCalcium(fileName);
+  console.debug(code);
   const runtime = new Runtime(code, {
     canAccessWindow: false,
     enableGlobal: true,
   });
-  expect(runtime.run()).toBe(Status.Terminated);
+  runner(runtime);
 }
