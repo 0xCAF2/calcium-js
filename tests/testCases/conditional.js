@@ -31,5 +31,4 @@ n = 50;
 results[4] = isGreaterThan(n, 50);
 results[5] = isEven(n);
 
-const result = results == [false, true, true, false, false, true];
-console.log(result);
+console.log(results);

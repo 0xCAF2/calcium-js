@@ -5,6 +5,6 @@ import { Status } from "../src";
 test("Conditional statements", () => {
   runTest("conditional.js", (r) => {
     expect(r.run()).toBe(Status.Terminated);
-    expect(r.env.context.get("result")).toBe(true);
+    expect(r.env.context.get("results")).toEqual([false, true, true, false, false, true]);
   });
 });
