@@ -44,15 +44,16 @@
     "prepare": "vp config"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "bumpp": "^12.3.0",
-    "vite-plus": "1.9.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
+    "vite-plus": "1.11.0"
   },
   "peerDependencies": {
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
   },
   "devEngines": {
     "packageManager": {

@@ -1,6 +1,6 @@
-import { NameNotFound } from "../error"
-import type { RuntimeOptions } from "./runtime"
-import type { AnyType } from "./types"
+import { NameNotFound } from "../error";
+import type { RuntimeOptions } from "./runtime";
+import type { AnyType } from "./types";
 
 /**
  * saves variables, functions, and so on in a specific scope
@@ -9,7 +9,7 @@ export class Namespace {
   /**
    * saves by key value pairs
    */
-  private dict = new Map<string, AnyType>()
+  private dict = new Map<string, AnyType>();
 
   /**
    *
@@ -27,11 +27,11 @@ export class Namespace {
    * creates a module object from this namespace. A module object is a plain object that has the same key-value pairs as this namespace.
    */
   createModule(): AnyType {
-    const moduleObj = Object.create(null) as { [key: string]: AnyType }
+    const moduleObj = Object.create(null) as { [key: string]: AnyType };
     for (const [key, value] of this.dict.entries()) {
-      moduleObj[key] = value
+      moduleObj[key] = value;
     }
-    return moduleObj
+    return moduleObj;
   }
 
   /**
@@ -40,7 +40,7 @@ export class Namespace {
    * @returns
    */
   get(key: string): AnyType {
-    return this.dict.get(key)
+    return this.dict.get(key);
   }
 
   /**
@@ -49,23 +49,23 @@ export class Namespace {
    */
   lookUp(key: string): AnyType {
     if (this.dict.has(key)) {
-      return this.dict.get(key)
+      return this.dict.get(key);
     }
     if (this.parent !== undefined) {
-      return this.parent.lookUp(key)
+      return this.parent.lookUp(key);
     }
     try {
       if (this.options.canAccessWindow) {
         // @ts-ignore
-        return window[key]
+        return window[key];
       }
       if (this.options.enableGlobal) {
         // @ts-ignore
-        return global[key]
+        return global[key];
       }
-      throw new NameNotFound(key)
+      throw new NameNotFound(key);
     } catch {
-      throw new NameNotFound(key)
+      throw new NameNotFound(key);
     }
   }
 
@@ -75,7 +75,7 @@ export class Namespace {
    * @param value right hand side of assignment
    */
   register(key: string, value: AnyType) {
-    this.dict.set(key, value)
+    this.dict.set(key, value);
   }
 
   /**
@@ -83,6 +83,6 @@ export class Namespace {
    * When this namespace is not a class scope, then returns this.
    */
   get nestingScope(): Namespace | undefined {
-    return this.parent
+    return this.parent;
   }
 }

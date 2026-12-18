@@ -1,4 +1,5 @@
-import ts from "typescript";
+import * as ts from "typescript/ast";
+import { API } from "typescript/sync";
 import * as calcium from "..";
 
 /**
@@ -10,35 +11,43 @@ export function parseExpr(n: ts.Node): calcium.Element.Any {
   if (ts.isIdentifier(n)) {
     // a simple variable reference
     return [calcium.Keyword.Reference.Variable, n.text];
-  } else if (ts.isPropertyAccessExpression(n)) {
+  }
+  if (ts.isPropertyAccessExpression(n)) {
     // property access chains
     // the last element of property names
     const propertyName = n.name.text;
     // the object including other properties
     const obj = parseExpr(n.expression) as calcium.Element.Reference;
     return [calcium.Keyword.Reference.Property, obj, propertyName];
-  } else if (ts.isNumericLiteral(n)) {
+  }
+  if (ts.isNumericLiteral(n)) {
     return [calcium.Keyword.Expression.NumberLiteral, n.text];
-  } else if (ts.isStringLiteral(n)) {
+  }
+  if (ts.isStringLiteral(n)) {
     // eg. 'Hello, World.'
     return n.text;
-  } else if (n.kind === ts.SyntaxKind.FalseKeyword) {
+  }
+  if (n.kind === ts.SyntaxKind.FalseKeyword) {
     // the false value
     return false;
-  } else if (n.kind === ts.SyntaxKind.TrueKeyword) {
+  }
+  if (n.kind === ts.SyntaxKind.TrueKeyword) {
     // the true value
     return true;
-  } else if (ts.isBinaryExpression(n)) {
+  }
+  if (ts.isBinaryExpression(n)) {
     // eg. 1 + 2
     return [n.operatorToken.getText(), parseExpr(n.left), parseExpr(n.right)] as [
       calcium.Keyword.BinaryOperator,
       calcium.Element.Any,
       calcium.Element.Any,
     ];
-  } else if (ts.isTypeOfExpression(n)) {
+  }
+  if (ts.isTypeOfExpression(n)) {
     // eg. typeof value
     return [calcium.Keyword.UnaryOperator.TypeOf, parseExpr(n.expression)];
-  } else if (ts.isPrefixUnaryExpression(n)) {
+  }
+  if (ts.isPrefixUnaryExpression(n)) {
     switch (n.operator) {
       case ts.SyntaxKind.ExclamationToken:
         // eg. !bool
@@ -58,7 +67,8 @@ export function parseExpr(n: ts.Node): calcium.Element.Any {
       default:
         throw new Error("unary operator not implemented");
     }
-  } else if (ts.isPostfixUnaryExpression(n)) {
+  }
+  if (ts.isPostfixUnaryExpression(n)) {
     switch (n.operator) {
       case ts.SyntaxKind.PlusPlusToken:
         // eg. value++
@@ -69,10 +79,12 @@ export function parseExpr(n: ts.Node): calcium.Element.Any {
       default:
         throw new Error("postfix unary operator not implemented");
     }
-  } else if (ts.isArrayLiteralExpression(n)) {
+  }
+  if (ts.isArrayLiteralExpression(n)) {
     // An array literal in Calcium is nested. eg. ["array", [1, 2, 3]]
     return [calcium.Keyword.Expression.ArrayLiteral, n.elements.map((e) => parseExpr(e))];
-  } else if (ts.isObjectLiteralExpression(n)) {
+  }
+  if (ts.isObjectLiteralExpression(n)) {
     // An object literal in Calcium is nested. eg. ["object", [[key1, val1], [key2, val2]]]
     const properties: calcium.Element.KeyValuePair[] = [];
     n.properties.forEach((p) => {
@@ -91,36 +103,40 @@ export function parseExpr(n: ts.Node): calcium.Element.Any {
       }
     });
     return [calcium.Keyword.Expression.ObjectLiteral, properties];
-  } else if (ts.isExpressionStatement(n)) {
+  }
+  if (ts.isExpressionStatement(n)) {
     // an expression statement of calling a function
     const expr = n.expression;
     if (ts.isCallExpression(expr)) {
       const ref = parseExpr(expr.expression) as calcium.Element.Reference;
       const args = expr.arguments.map((n) => parseExpr(n));
       return [calcium.Keyword.Expression.Call, ref, args];
-    } else if (ts.isPostfixUnaryExpression(expr) || ts.isPrefixUnaryExpression(expr)) {
-      return parseExpr(expr);
-    } else {
-      throw new Error("expression not supported: " + expr.getText());
     }
-  } else if (ts.isParenthesizedExpression(n)) {
+    if (ts.isPostfixUnaryExpression(expr) || ts.isPrefixUnaryExpression(expr)) {
+      return parseExpr(expr);
+    }
+    throw new Error("expression not supported: " + expr.getText());
+  }
+  if (ts.isParenthesizedExpression(n)) {
     // Calcium does not have parens.
     // The order of calculation is represented by exprs like ast.
     return parseExpr(n.expression);
-  } else if (ts.isCallExpression(n)) {
+  }
+  if (ts.isCallExpression(n)) {
     // an expression which has the invocation of a function
     const ref = parseExpr(n.expression) as calcium.Element.Reference;
     const args = n.arguments.map((a) => parseExpr(a));
     return [calcium.Keyword.Expression.Call, ref, args];
-  } else if (ts.isNewExpression(n)) {
+  }
+  if (ts.isNewExpression(n)) {
     const klass = parseExpr(n.expression) as calcium.Element.Reference;
     if (n.arguments !== undefined) {
       const args = n.arguments.map((a) => parseExpr(a));
       return [calcium.Keyword.Expression.NewKeyword, klass, args];
-    } else {
-      return [calcium.Keyword.Expression.NewKeyword, klass, []];
     }
-  } else if (ts.isElementAccessExpression(n)) {
+    return [calcium.Keyword.Expression.NewKeyword, klass, []];
+  }
+  if (ts.isElementAccessExpression(n)) {
     // eg. obj[prop], which is referred as a subscript in Calcium
     const obj = parseExpr(n.expression) as calcium.Element.Reference;
     const index = parseExpr(n.argumentExpression) as calcium.Element.IndexOrKey;
@@ -166,7 +182,9 @@ export function convert(sourceCode: string): string {
         [calcium.Keyword.Reference.Variable, name],
         rhs,
       ]);
-    } else if (ts.isExpressionStatement(stmt)) {
+      return;
+    }
+    if (ts.isExpressionStatement(stmt)) {
       // an assignment
       if (
         stmt
@@ -190,11 +208,14 @@ export function convert(sourceCode: string): string {
           },
         );
         code.push([indent, [], calcium.Keyword.Action.Assign, lhs, rhs]);
+        return;
       } else {
         // an expression statement
         code.push([indent, [], calcium.Keyword.Action.ExprStmt, parseExpr(stmt)]);
+        return;
       }
-    } else if (ts.isIfStatement(stmt)) {
+    }
+    if (ts.isIfStatement(stmt)) {
       // an if statement
 
       // the condition expression of the if statement
@@ -250,7 +271,9 @@ export function convert(sourceCode: string): string {
       }
       // decrement the indent for the ifs Action
       --indent;
-    } else if (ts.isForOfStatement(stmt)) {
+      return;
+    }
+    if (ts.isForOfStatement(stmt)) {
       // eg. for (const s of stmts) { ... }
 
       // A single variable name is supported only.
@@ -267,7 +290,9 @@ export function convert(sourceCode: string): string {
       ++indent;
       _visit(stmt.statement);
       --indent;
-    } else if (ts.isWhileStatement(stmt)) {
+      return;
+    }
+    if (ts.isWhileStatement(stmt)) {
       // eg. while (n < 10) { ... }
 
       const condition = parseExpr(stmt.expression);
@@ -277,11 +302,17 @@ export function convert(sourceCode: string): string {
       ++indent;
       _visit(stmt.statement);
       --indent;
-    } else if (ts.isContinueStatement(stmt)) {
+      return;
+    }
+    if (ts.isContinueStatement(stmt)) {
       code.push([indent, [], calcium.Keyword.Action.Continue]);
-    } else if (ts.isBreakStatement(stmt)) {
+      return;
+    }
+    if (ts.isBreakStatement(stmt)) {
       code.push([indent, [], calcium.Keyword.Action.Break]);
-    } else if (ts.isFunctionDeclaration(stmt)) {
+      return;
+    }
+    if (ts.isFunctionDeclaration(stmt)) {
       // a function name
       const name = stmt.name!.text;
       // the parameters
@@ -295,7 +326,9 @@ export function convert(sourceCode: string): string {
         _visit(stmt.body);
       }
       --indent;
-    } else if (ts.isReturnStatement(stmt)) {
+      return;
+    }
+    if (ts.isReturnStatement(stmt)) {
       if (stmt.expression === undefined) {
         // No return value exists.
         code.push([indent, [], calcium.Keyword.Action.Return]);
@@ -303,17 +336,23 @@ export function convert(sourceCode: string): string {
         // There is the return value.
         code.push([indent, [], calcium.Keyword.Action.Return, parseExpr(stmt.expression)]);
       }
-    } else if (ts.isBlock(stmt)) {
+      return;
+    }
+    if (ts.isBlock(stmt)) {
       for (const s of stmt.statements) {
         _visit(s);
       }
     }
   };
 
-  // parse the source code and start to visit nodes
-  for (const stmt of ts.createSourceFile("converted.cajs", sourceCode, ts.ScriptTarget.ES2015, true)
-    .statements) {
-    _visit(stmt);
+  using api = new API();
+  using newFile = api.createSourceFile("calcium-code.json", sourceCode);
+  for (const stmt of newFile.sourceFile.statements) {
+    // parse the source code and start to visit nodes
+    stmt.getChildAt(0).forEachChild((s) => {
+      console.log(s.kind);
+      _visit(s);
+    });
   }
 
   // conclude with an end Action
@@ -321,5 +360,8 @@ export function convert(sourceCode: string): string {
 
   // format code into readable lines
   const lines = code.map((a) => JSON.stringify(a));
-  return `[\n${lines.reduce((c, l) => c + ",\n" + l)}\n]`;
+
+  const jsonCode = `[\n${lines.reduce((c, l) => c + ",\n" + l)}\n]`;
+  console.log(jsonCode);
+  return jsonCode;
 }

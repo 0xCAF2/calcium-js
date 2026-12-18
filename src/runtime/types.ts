@@ -1,3 +1,3 @@
-export type Primitive = number | string | boolean | null | undefined | object
+export type Primitive = number | string | boolean | null | undefined | object;
 
-export type AnyType = Primitive | Primitive[]
+export type AnyType = Primitive | Primitive[];
