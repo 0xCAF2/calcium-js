@@ -20,7 +20,7 @@ export class Address {
    * Make a copy
    */
   clone() {
-    return new Address(this.indent, this.line, this.module, this.calls)
+    return new Address(this.indent, this.line, this.module, this.calls);
   }
 
   /**
@@ -34,7 +34,7 @@ export class Address {
       this.line === address.line &&
       this.module === address.module &&
       this.calls === address.calls
-    )
+    );
   }
 
   /**
@@ -42,9 +42,9 @@ export class Address {
    * @param to
    */
   jump(to: Address) {
-    this.indent = to.indent
-    this.line = to.line
-    this.module = to.module
+    this.indent = to.indent;
+    this.line = to.line;
+    this.module = to.module;
   }
 
   /**
@@ -52,7 +52,7 @@ export class Address {
    * @param deltaX the delta of the indent. Allows a negative value.
    */
   shift(deltaX: number) {
-    this.indent += deltaX
+    this.indent += deltaX;
   }
 
   /**
@@ -60,6 +60,6 @@ export class Address {
    * @param deltaY the delta of the line number. Allows a negative value.
    */
   skip(deltaY: number) {
-    this.line += deltaY
+    this.line += deltaY;
   }
 }

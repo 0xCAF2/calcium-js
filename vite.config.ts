@@ -2,7 +2,7 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   staged: {
-    "*": "vp check --fix",
+    "*": "vp check",
   },
   test: {
     // Vitest v4 compatibility: preserve mock call history.
