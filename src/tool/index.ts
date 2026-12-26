@@ -346,13 +346,10 @@ export function convert(sourceCode: string): string {
   };
 
   using api = new API();
-  using newFile = api.createSourceFile("calcium-code.json", sourceCode);
+  using newFile = api.createSourceFile("calcium-code.js", sourceCode);
   for (const stmt of newFile.sourceFile.statements) {
     // parse the source code and start to visit nodes
-    stmt.getChildAt(0).forEachChild((s) => {
-      console.log(s.kind);
-      _visit(s);
-    });
+    _visit(stmt);
   }
 
   // conclude with an end Action
@@ -362,6 +359,5 @@ export function convert(sourceCode: string): string {
   const lines = code.map((a) => JSON.stringify(a));
 
   const jsonCode = `[\n${lines.reduce((c, l) => c + ",\n" + l)}\n]`;
-  console.log(jsonCode);
   return jsonCode;
 }
